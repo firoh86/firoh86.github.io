@@ -226,10 +226,6 @@ export const TX = {
         titulo: { es: 'Canon', en: 'Canon' },
         texto: { es: 'Una placa con dos encoders y la fila de abajo girada 15°: rehaciendo su routing.', en: 'A board with two encoders and a bottom row turned 15°: redoing its routing.' },
       },
-      {
-        titulo: { es: 'Un EC60', en: 'An EC60' },
-        texto: { es: 'Mi propio teclado electrocapacitivo de 60 %, en diseño.', en: 'My own 60% electro-capacitive keyboard, in design.' },
-      },
     ],
   },
 
@@ -263,9 +259,10 @@ export const TX = {
       es: 'El corazón del teclado: esquemático, routing y BOM en KiCad, para finalmente fabricarlas en JLC. Distribución de teclas, microcontrolador, memoria flash externa y muchas cosas más. Aquí están en orden, de la primera a la última, para mostrar la evolución de mi aprendizaje y de mi desarrollo de placas. Pulsa una para abrir su ficha, conocerla más a detalle y ver su modelo 3D.',
       en: 'The heart of the keyboard: schematic, routing and BOM in KiCad, and finally manufactured at JLC. Key layout, microcontroller, external flash memory and much more. Here they are in order, from the first to the latest, to show how my learning and board design have evolved. Tap one to open its sheet, learn more about it and see its 3D model.',
     },
+    // la nota al final de la línea de placas (p. ej. la siguiente en camino). Vacía, no sale.
     laSiguienteEnEl: {
-      es: 'Posibles futuras placas en desarrollo. EC60%',
-      en: 'Possible future boards in development: EC60%',
+      es: '',
+      en: '',
     },
   },
 

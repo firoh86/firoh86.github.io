@@ -62,7 +62,7 @@ export function Teclados() {
         </div>
         <ol className="linea-placas">
           {PLACAS.map((p, i) => <Placa key={p.id} p={p} n={i + 1} abierta={abierta === p.id} alternar={() => setAbierta(abierta === p.id ? null : p.id)} />)}
-          <li className="placa placa--siguiente"><span className="placa-nodo" aria-hidden="true" /><p>{t(TX.hardware.laSiguienteEnEl)}</p></li>
+          {t(TX.hardware.laSiguienteEnEl) ? <li className="placa placa--siguiente"><span className="placa-nodo" aria-hidden="true" /><p>{t(TX.hardware.laSiguienteEnEl)}</p></li> : null}
         </ol>
       </Seccion>
     </>

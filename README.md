@@ -36,7 +36,7 @@ Para actualizarla: `git add .` · `git commit -m "…"` · `git push`, y en uno 
 
 ## Pendiente
 
-- **Hardware · la línea de placas** (`src/teclados/placas.js`, 19/11): hechas *Mondongo RBK* (prototipo) y *Mondongo RBK · Rev1*. Quedan las siguientes placas. Por cada una: en KiCad, **Exportar → STEP/GLTF** con el archivo terminado en `.glb`, «Exportar pistas, pads y vías» marcado y «Exportar zonas» sin marcar, guardado en `teclados/NN-nombre.glb`; Claude lo aligera, le pone el barniz morado y saca la miniatura. Si faltan modelos 3D en huellas iguales, Claude los copia en el `.kicad_pcb`.
+- **Hardware · la línea de placas** (`src/teclados/placas.js`, 19/11): hechas *Mondongo RBK* (prototipo) y *Mondongo RBK · Rev1*. Quedan las siguientes placas. Por cada una: en KiCad, **Exportar → STEP/GLTF** con el archivo terminado en `.glb`, «Exportar pistas, pads y vías» marcado y «Exportar zonas» sin marcar, guardado en `teclados/NN-nombre.glb`; Claude lo aligera, le pone el barniz morado y saca la miniatura. Si faltan modelos 3D en huellas iguales, Claude los copia en el `.kicad_pcb`. *Shoshin 27* (EC60, 01/12) se hizo de otra forma: desde el `.step` (tablero y componentes) más el cobre leído del `.kicad_pcb` (pads EC, pistas y vías), porque el STEP de KiCad no trae el cobre; los colores se igualaron a la LaMorra60.
 - Repasar las descripciones de las placas (Rubi las afinará más adelante).
 - Reorganizar las librerías de KiCad (huellas y modelos 3D) en unas generales, con una sola variable de ruta.
 - Los archivos grandes de `teclados/` (los `.step` y los `.glb` sin aligerar) no se usan en la web: guardarlos fuera o borrarlos antes de subirla. Lo que usa la web está en `public/teclados/`.
