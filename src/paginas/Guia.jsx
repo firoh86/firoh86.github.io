@@ -41,7 +41,7 @@ function enLinea(texto) {
 /** Convierte el markdown de la guía en elementos de React. */
 function convertir(md) {
   const L = md.replace(/<!--[\s\S]*?-->/g, '').split('\n');
-  const out = [];
+  const out = [], indice = [];
   const k = () => 'b' + out.length;
   let i = 0;
   while (i < L.length) {
@@ -61,12 +61,14 @@ function convertir(md) {
     if (/^#\s/.test(s)) { i++; continue; }        // el título principal ya está en la portada
 
     if ((m = s.match(/^(#{2,4})\s+(.*)$/))) {
-      const Tag = ['h2', 'h3', 'h4'][m[1].length - 2];
-      out.push(<Tag key={k()} className={m[1].length === 2 ? 'titulo-seccion' : undefined}>{enLinea(m[2])}</Tag>);
+      const nivel = m[1].length, Tag = ['h2', 'h3', 'h4'][nivel - 2];
+      const id = 'g' + out.length;                  // para saltar a este título desde el índice
+      if (nivel <= 3) indice.push({ id, nivel, texto: m[2].replace(/[*`]/g, '') });
+      out.push(<Tag key={k()} id={id} style={{ scrollMarginTop: '5.5rem' }} className={nivel === 2 ? 'titulo-seccion' : undefined}>{enLinea(m[2])}</Tag>);
       i++; continue;
     }
 
-    if (/^-{3,}$/.test(s)) { out.push(<hr key={k()} />); i++; continue; }
+    if (/^-{3,}$/.test(s)) { i++; continue; }      // los «---» del .md se ignoran: cada sección ya empieza con su título grande
 
     if ((m = s.match(/^!\[([^\]]*)\]\(img\/([^)]+)\)$/))) {
       // Solo se ajusta el ancho: el de la imagen ampliado un 40 % (las capturas son pequeñas), centrado y sin pasar del ancho del texto.
@@ -129,7 +131,70 @@ function convertir(md) {
     if (!parrafo.length) { i++; continue; }        // línea que no encaja en nada: se salta
     out.push(<p key={k()}>{enLinea(parrafo.join(' '))}</p>);
   }
-  return out;
+  return { nodos: out, indice };
+}
+
+/** Índice flotante: un botón fijo abajo a la derecha que abre la lista de secciones; marca la que estás leyendo y salta a la que pulses. */
+function Indice({ indice }) {
+  const { t } = usePrefs();
+  const [abierto, setAbierto] = useState(false);
+  const [activa, setActiva] = useState(indice[0] ? indice[0].id : '');
+  useEffect(() => {
+    let pendiente = false;
+    const calcular = () => {
+      pendiente = false;
+      let id = indice[0] ? indice[0].id : '';
+      for (const e of indice) {
+        const el = document.getElementById(e.id);
+        if (el && el.getBoundingClientRect().top <= 140) id = e.id; else break;
+      }
+      setActiva(id);
+    };
+    const alMover = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(calcular); } };
+    calcular();
+    addEventListener('scroll', alMover, { passive: true });
+    return () => removeEventListener('scroll', alMover);
+  }, [indice]);
+  useEffect(() => {
+    const esc = e => { if (e.key === 'Escape') setAbierto(false); };
+    addEventListener('keydown', esc);
+    return () => removeEventListener('keydown', esc);
+  }, []);
+  const ir = id => {                                // no se usa href="#…": la web navega con la almohadilla
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setAbierto(false);
+  };
+  // Se muestran todos los títulos de nivel 2 y, debajo del que estás leyendo, sus apartados.
+  let h2Activo = '', h2Actual = '';
+  for (const e of indice) { if (e.nivel === 2) h2Actual = e.id; if (e.id === activa) { h2Activo = h2Actual; break; } }
+  h2Actual = '';
+  const visibles = indice.filter(e => { if (e.nivel === 2) { h2Actual = e.id; return true; } return h2Actual === h2Activo; });
+  return (
+    <>
+      {abierto ? (
+        <nav aria-label={t('Índice de la guía', 'Guide index')}
+          style={{ position: 'fixed', right: '1rem', bottom: '4.75rem', zIndex: 20, width: 'min(21rem, calc(100vw - 2rem))', maxHeight: '65vh', overflowY: 'auto',
+            background: 'var(--superficie)', color: 'var(--texto)', border: '1px solid var(--linea)', borderRadius: 'var(--radio)', boxShadow: 'var(--sombra)', padding: '.5rem' }}>
+          {visibles.map(e => (
+            <button key={e.id} type="button" onClick={() => ir(e.id)} aria-current={e.id === activa ? 'true' : undefined}
+              style={{ display: 'block', width: '100%', textAlign: 'left', cursor: 'pointer', border: 0, borderRadius: '8px', font: 'inherit',
+                fontSize: e.nivel === 2 ? '.95rem' : '.85rem', fontWeight: e.nivel === 2 ? 600 : 400,
+                padding: e.nivel === 2 ? '.5rem .7rem' : '.3rem .7rem .3rem 1.6rem',
+                background: e.id === activa ? 'var(--fondo-suave)' : 'transparent',
+                color: e.id === activa ? 'var(--acento)' : e.nivel === 2 ? 'var(--texto)' : 'var(--texto-suave)' }}>
+              {e.texto}
+            </button>
+          ))}
+        </nav>
+      ) : null}
+      <button type="button" onClick={() => setAbierto(a => !a)} aria-expanded={abierto}
+        style={{ position: 'fixed', right: '1rem', bottom: '1rem', zIndex: 20, cursor: 'pointer', font: 'inherit', fontWeight: 600, fontSize: '.95rem',
+          padding: '.7rem 1.1rem', borderRadius: '999px', border: '1px solid var(--linea)', background: 'var(--marca)', color: 'var(--sobre-marca)', boxShadow: 'var(--sombra)' }}>
+        {abierto ? t('Cerrar', 'Close') : t('Índice', 'Index')}
+      </button>
+    </>
+  );
 }
 
 export function Guia() {
@@ -153,7 +218,7 @@ export function Guia() {
         {fallo
           ? <p>{t('No se pudo cargar la guía.', 'The guide could not be loaded.')}</p>
           : contenido
-            ? <div className="texto guia">{contenido}</div>
+            ? <><div className="texto guia">{contenido.nodos}</div><Indice indice={contenido.indice} /></>
             : <p>{t('Cargando la guía…', 'Loading the guide…')}</p>}
       </Seccion>
 
