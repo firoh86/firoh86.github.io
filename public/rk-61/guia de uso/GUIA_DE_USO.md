@@ -436,6 +436,8 @@ Pulsa **Audio / MIDI** en la barra superior. Se abre el diálogo de dispositivos
 
 > 📷 **Captura 31:** el RK-61 abierto como plugin VST3 dentro de tu DAW.
 
+> **Nota:** en el plugin VST3 no aparecen los ajustes de audio y MIDI: los controla el DAW.
+
 ### Barra superior
 
 ![Barra superior](img/02-barra-superior.png)

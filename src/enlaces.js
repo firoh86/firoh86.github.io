@@ -14,8 +14,10 @@ export const ENLACES = {
   wallpaperSolar: 'https://github.com/firoh86/wallpaper-solar',   // Wallpaper Solar: el código
   // Wallpaper Solar: el instalador de su Release en GitHub. Con cada versión nueva cambia el nombre del archivo: actualízalo aquí.
   wallpaperSolarDescarga: 'https://github.com/firoh86/wallpaper-solar/releases/download/v1.0.0/WallpaperSolar-Setup-1.0.0.exe',
-  rk61: '',           // RK-61: el código en GitHub, cuando esté subido. Si está vacío, no sale el botón.
-  rk61Descarga: '',   // RK-61: el instalador de su Release en GitHub. Si está vacío, no sale el botón.
+  rk61: 'https://github.com/firoh86/RK-61',   // RK-61: el repositorio en GitHub. Si está vacío, no sale el botón.
+  // RK-61: el instalador de su Release en GitHub. Con cada versión nueva cambia el nombre (lleva la versión): actualízalo aquí.
+  // Si está vacío, solo sale «Ver en GitHub».
+  rk61Descarga: 'https://github.com/firoh86/RK-61/releases/download/v0.1.0/RK-61-0.1.0-windows-x64-setup.exe',
   // El correo, partido y sin la arroba: así no aparece escrito en ningún sitio (ni en la página ni en el código) y los
   // programas que recorren las webs buscando correos para mandar spam no lo encuentran. Se monta solo al pulsar «Correo».
   correo: { usuario: 'firoh86', dominio: 'gmail.com' },

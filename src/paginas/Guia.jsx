@@ -1,5 +1,5 @@
 // Guía de uso del RK-61. Lee public/rk-61/GUIA_DE_USO.md y lo muestra en la web: si editas el .md, la página cambia sola.
-// Las notas «📷 Captura NN» del .md son para ti y no salen en la web; la captura 31 (VST3 en el DAW) queda fuera hasta que exista.
+// Las notas «📷 Captura NN» del .md son para ti y no salen en la web.
 import { useEffect, useState } from 'react';
 import { usePrefs } from '../preferencias.jsx';
 import { Portada, Seccion, Boton } from '../componentes/Comunes.jsx';
@@ -18,7 +18,7 @@ const ANCHOS = {
   '17-macros-play.png': 455, '18-master-fx.png': 431, '19-chorus-modos.png': 215, '20-leslie.png': 307,
   '21-cadena-senal.png': 2400, '22-audio-midi.png': 505, '23-audio-asio.png': 484, '24-teclado-pantalla.png': 1298,
   '25-teclado-octavas.png': 185, '26-pantalla-completa.png': 1920, '27-barra-estado.png': 1296, '28-midi-learn-menu.png': 276,
-  '29-guardar-preset.png': 443, '30-menu-user.png': 364, '32-midi-learn-activo.png': 147,
+  '29-guardar-preset.png': 443, '30-menu-user.png': 364, '31-vst3-daw.png': 1253, '32-midi-learn-activo.png': 147,
 };
 
 /** Negrita, cursiva, código y enlaces dentro de una línea. */
@@ -73,7 +73,7 @@ function convertir(md) {
     if ((m = s.match(/^!\[([^\]]*)\]\(img\/([^)]+)\)$/))) {
       // Solo se ajusta el ancho: el de la imagen ampliado un 40 % (las capturas son pequeñas), centrado y sin pasar del ancho del texto.
       // Las de ventana completa (más de 1000 px) ocupan todo el ancho. La altura sale sola, con la misma proporción.
-      if (!m[2].startsWith('31-')) {
+      {
         const nat = ANCHOS[m[2]], ancho = !nat || nat > 1000 ? '100%' : `min(${Math.round(nat * AMPLIAR)}px, 100%)`;
         out.push(
           <figure key={k()} className="captura" style={{ width: ancho, margin: '1.75rem auto' }}>
