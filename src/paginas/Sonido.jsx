@@ -1,4 +1,4 @@
-// Sonido: la sección de música y sonido. De momento, el sintetizador RK-61 (en desarrollo).
+// Sonido: la sección de música y sonido. De momento, el sintetizador RK-61.
 import { usePrefs } from '../preferencias.jsx';
 import { Portada, Seccion, Tarjeta } from '../componentes/Comunes.jsx';
 
@@ -16,7 +16,7 @@ export function Sonido() {
         <div className="rejilla rejilla--2">
           <Tarjeta a="/sonido/rk-61" imagen={rk61} etiqueta="VST3 · Standalone" titulo="RK-61"
             accion={t('Conocer el sintetizador', 'Learn about the synth')}>
-            {t('Sintetizador de síntesis pura para Windows, pensado para tocar en directo. Está en desarrollo.', 'Pure-synthesis instrument for Windows, built for live playing. Still in development.')}
+            {t('Sintetizador de síntesis pura para Windows, pensado para tocar en directo. Disponible para descargar.', 'Pure-synthesis instrument for Windows, built for live playing. Available to download.')}
           </Tarjeta>
           <div className="tarjeta tarjeta--vacia" aria-hidden="true">
             <p className="etiqueta">{t('Próximamente', 'Coming soon')}</p>

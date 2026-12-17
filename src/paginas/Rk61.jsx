@@ -46,9 +46,9 @@ export function Rk61() {
         <figure className="captura"><img src={captura} alt={t('Pantalla del RK-61 con dos parciales analógicos', 'RK-61 screen with two analog partials')} /></figure>
       </Seccion>
 
-      <Seccion etiqueta={t('Estado', 'Status')} titulo={t('En desarrollo', 'In development')} className="seccion--suave">
+      <Seccion etiqueta={t('Estado', 'Status')} titulo={t('Terminado', 'Finished')} className="seccion--suave">
         <div className="texto">
-          <p>{t('Los motores, los filtros, la modulación y los efectos ya están hechos. Las fases 1 a 7 están probadas con el GO:KEYS 3; el resto está pendiente de pruebas.', 'The engines, filters, modulation and effects are done. Phases 1 to 7 are tested with the GO:KEYS 3; the rest is still pending tests.')}</p>
+          <p>{t('El RK-61 está terminado y listo para usar: siete motores de sonido, filtros, matriz de modulación, efectos y 97 presets de fábrica. La versión 0.1.0 es para Windows x64, en standalone y VST3.', 'The RK-61 is finished and ready to use: seven sound engines, filters, a modulation matrix, effects and 97 factory presets. Version 0.1.0 is for Windows x64, standalone and VST3.')}</p>
         </div>
       </Seccion>
 
