@@ -1,4 +1,5 @@
-// Inicio: quién es Rubi y qué hace, con la entrada a cada sección, lo que tiene entre manos (En el taller) y el apoyo.
+// Inicio: quién es Rubi y qué hace, con la entrada a cada sección (en un carrusel con flechas a los lados), lo que tiene entre manos (En el taller) y el apoyo.
+import { Children, useEffect, useRef, useState } from 'react';
 import { usePrefs } from '../preferencias.jsx';
 import { ENLACES } from '../enlaces.js';
 import { Marca } from '../componentes/Marca.jsx';
@@ -7,6 +8,76 @@ import tarjetaForja from '../assets/la-forja-tarjeta.jpg';
 import captura from '../assets/mindforge.jpg';
 import teclado from '../assets/teclados-tarjeta.jpg';
 import { TX } from '../textos.js';
+
+const rk61 = `${import.meta.env.BASE_URL}rk-61/01.webp`;   // miniatura del RK-61: public/rk-61/01.webp
+
+/** Cuántas tarjetas caben: 3 en pantallas anchas, 1 en móvil. */
+function useVisibles() {
+  const consulta = '(min-width: 800px)';
+  const [ancho, setAncho] = useState(() => matchMedia(consulta).matches);
+  useEffect(() => {
+    const m = matchMedia(consulta), f = () => setAncho(m.matches);
+    m.addEventListener('change', f);
+    return () => m.removeEventListener('change', f);
+  }, []);
+  return ancho ? 3 : 1;
+}
+
+const HUECO = '1.25rem', DURACION = 450;   // separación entre tarjetas y duración del giro (ms)
+
+/**
+ * Carrusel infinito, como una rueda: muestra 3 tarjetas a la vez y las flechas las desplazan con una animación.
+ * Hay tres copias de la fila seguidas; al acabar cada giro se vuelve en silencio a la copia del medio, así parece infinito.
+ * Como todas las tarjetas están siempre en la fila, la altura del bloque es la de la más alta y no cambia al girar.
+ */
+function Carrusel({ children }) {
+  const { t } = usePrefs();
+  const tarjetas = Children.toArray(children);
+  const n = tarjetas.length, visibles = Math.min(useVisibles(), n);
+  const [pos, setPos] = useState(n);          // primera tarjeta visible, contando sobre las 3 copias (la del medio: n..2n-1)
+  const [anima, setAnima] = useState(false);
+  const temporizador = useRef(0);
+  useEffect(() => () => clearTimeout(temporizador.current), []);
+  const mover = dir => {
+    clearTimeout(temporizador.current);
+    setAnima(true);
+    setPos(p => Math.min(Math.max(p + dir, 1), 3 * n - visibles - 1));
+    temporizador.current = setTimeout(() => {          // acabado el giro: salto sin animación a la copia del medio
+      setAnima(false);
+      setPos(p => ((p % n) + n) % n + n);
+    }, DURACION);
+  };
+  const flecha = (dir, aria) => (
+    <button type="button" className="boton-icono" onClick={() => mover(dir)} aria-label={aria}
+      style={{ width: '2.5rem', height: '2.5rem', fontSize: '1.5rem', lineHeight: 1 }}>{dir < 0 ? '‹' : '›'}</button>
+  );
+  const ancho = `calc((100% - ${(visibles - 1)} * ${HUECO}) / ${visibles})`;
+  return (
+    <div className="carrusel">
+      {n > visibles ? (
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '.5rem', marginBottom: '1rem' }}>
+          {flecha(-1, t('Anterior', 'Previous'))}
+          {flecha(1, t('Siguiente', 'Next'))}
+        </div>
+      ) : null}
+      <div style={{ overflow: 'hidden', padding: '.5rem 0', margin: '-.5rem 0' }}>
+        <div style={{
+          display: 'flex', gap: HUECO, width: '100%',
+          transform: `translateX(calc(${-pos} * (100% + ${HUECO}) / ${visibles}))`,
+          transition: anima ? `transform ${DURACION}ms cubic-bezier(.45, 0, .2, 1)` : 'none',
+        }}>
+          {[0, 1, 2].flatMap(copia => tarjetas.map((c, i) => {
+            const k = copia * n + i, visible = k >= pos && k < pos + visibles;
+            return (
+              <div key={copia + '-' + c.key} ref={el => { if (el) el.inert = !visible; }}
+                style={{ flex: `0 0 ${ancho}`, display: 'flex' }}>{c}</div>
+            );
+          }))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Inicio() {
   const { t } = usePrefs();
@@ -21,7 +92,7 @@ export function Inicio() {
       </header>
 
       <Seccion etiqueta={t(TX.inicio.queHago)} titulo={t(TX.inicio.tresTalleresUnaMisma)}>
-        <div className="rejilla rejilla--3">
+        <Carrusel>
           <Tarjeta a="/hardware" imagen={teclado} etiqueta="Hardware" titulo={t(TX.inicio.tecladosMecanicos)}
             accion={t(TX.inicio.verLosTeclados)}>
             {t(TX.inicio.tecladosPersonalizadosDistribucionCarcasa)}
@@ -34,7 +105,11 @@ export function Inicio() {
             accion={t(TX.inicio.verLasAplicaciones)}>
             {t(TX.inicio.aplicacionesDeEscritorioPara)}
           </Tarjeta>
-        </div>
+          <Tarjeta a="/sonido" imagen={rk61} etiqueta={t('Audio', 'Audio')} titulo={t('Sonido', 'Sound')}
+            accion={t('Ver los proyectos de sonido', 'See the sound projects')}>
+            {t('Sintetizadores y herramientas de sonido, empezando por el RK-61.', 'Synthesizers and sound tools, starting with the RK-61.')}
+          </Tarjeta>
+        </Carrusel>
       </Seccion>
 
       {TX.taller.cosas.length ? (

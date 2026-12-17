@@ -8,7 +8,13 @@ import { TX } from '../textos.js';
 
 export function Cabecera({ ruta }) {
   const { t, idioma, tema, cambiarIdioma, cambiarTema } = usePrefs();
-  const secciones = [['/', t(TX.cabecera.inicio)], ['/hardware', 'Hardware'], ['/juegos', t(TX.cabecera.juegos)], ['/aplicaciones', t(TX.cabecera.aplicaciones)]];
+  const secciones = [
+    ['/', t(TX.cabecera.inicio)],
+    ['/hardware', 'Hardware'],
+    ['/juegos', t(TX.cabecera.juegos)],
+    ['/aplicaciones', t(TX.cabecera.aplicaciones)],
+    ['/sonido', t({ es: 'Sonido', en: 'Sound' })],
+  ];
   const activa = a => (a === '/' ? ruta === '/' : ruta.startsWith(a));
   return (
     <header className="cabecera">

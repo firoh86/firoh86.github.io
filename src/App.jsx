@@ -12,6 +12,9 @@ import { ArcanaNoir } from './paginas/ArcanaNoir.jsx';
 import { Aplicaciones } from './paginas/Aplicaciones.jsx';
 import { MindForge } from './paginas/MindForge.jsx';
 import { WallpaperSolar } from './paginas/WallpaperSolar.jsx';
+import { Sonido } from './paginas/Sonido.jsx';
+import { Rk61 } from './paginas/Rk61.jsx';
+import { Guia } from './paginas/Guia.jsx';
 import { TX } from './textos.js';
 import { MimeticoEscondido } from './componentes/Mimetico.jsx';
 import { Privacidad } from './paginas/Privacidad.jsx';
@@ -25,6 +28,9 @@ const PAGINAS = {
   '/aplicaciones': { C: Aplicaciones, titulo: TX.titulos.aplicaciones },
   '/aplicaciones/mindforge': { C: MindForge, titulo: TX.titulos.mindforge },
   '/aplicaciones/wallpaper-solar': { C: WallpaperSolar, titulo: TX.titulos.wallpaperSolar },
+  '/sonido': { C: Sonido, titulo: { es: 'Sonido · Rubi', en: 'Sound · Rubi' } },
+  '/sonido/rk-61': { C: Rk61, titulo: { es: 'RK-61 · Sonido · Rubi', en: 'RK-61 · Sound · Rubi' } },
+  '/sonido/rk-61/guia': { C: Guia, titulo: { es: 'Guía de uso · RK-61 · Rubi', en: 'User guide · RK-61 · Rubi' } },
   '/privacidad': { C: Privacidad, titulo: TX.titulos.privacidad },
 };
 
