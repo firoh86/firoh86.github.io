@@ -8,6 +8,19 @@ const CARPETA = `${import.meta.env.BASE_URL}rk-61/guia%20de%20uso/`;   // public
 const MD = CARPETA + 'GUIA_DE_USO.md';
 const IMG = CARPETA;
 
+// Ancho real (px) de cada captura de public/rk-61/guia de uso/. Si cambias una imagen por otra de otro tamaño, actualiza su número.
+const AMPLIAR = 1.4;
+const ANCHOS = {
+  '01-vista-general.png': 1313, '02-barra-superior.png': 1309, '03-menu-presets.png': 456, '04-selector-parciales.png': 1307,
+  '05-menu-parcial.png': 1307, '06-motor-analog.png': 327, '07-filtro-visor.png': 301, '08-envolventes.png': 649,
+  '09-motor-piano.png': 324, '10-motor-fm.png': 648, '11-motor-epiano.png': 322, '12-motor-string.png': 321,
+  '13-motor-modal.png': 317, '14-motor-organ.png': 648, '15-lfo.png': 323, '16-matriz-mod.png': 417,
+  '17-macros-play.png': 455, '18-master-fx.png': 431, '19-chorus-modos.png': 215, '20-leslie.png': 307,
+  '21-cadena-senal.png': 2400, '22-audio-midi.png': 505, '23-audio-asio.png': 484, '24-teclado-pantalla.png': 1298,
+  '25-teclado-octavas.png': 185, '26-pantalla-completa.png': 1920, '27-barra-estado.png': 1296, '28-midi-learn-menu.png': 276,
+  '29-guardar-preset.png': 443, '30-menu-user.png': 364, '32-midi-learn-activo.png': 147,
+};
+
 /** Negrita, cursiva, código y enlaces dentro de una línea. */
 function enLinea(texto) {
   return texto.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|\*[^*\s][^*]*\*)/g).map((p, i) => {
@@ -56,7 +69,16 @@ function convertir(md) {
     if (/^-{3,}$/.test(s)) { out.push(<hr key={k()} />); i++; continue; }
 
     if ((m = s.match(/^!\[([^\]]*)\]\(img\/([^)]+)\)$/))) {
-      if (!m[2].startsWith('31-')) out.push(<figure key={k()} className="captura"><img src={IMG + m[2]} alt={m[1]} loading="lazy" /></figure>);
+      // Solo se ajusta el ancho: el de la imagen ampliado un 40 % (las capturas son pequeñas), centrado y sin pasar del ancho del texto.
+      // Las de ventana completa (más de 1000 px) ocupan todo el ancho. La altura sale sola, con la misma proporción.
+      if (!m[2].startsWith('31-')) {
+        const nat = ANCHOS[m[2]], ancho = !nat || nat > 1000 ? '100%' : `min(${Math.round(nat * AMPLIAR)}px, 100%)`;
+        out.push(
+          <figure key={k()} className="captura" style={{ width: ancho, margin: '1.75rem auto' }}>
+            <img src={IMG + m[2]} alt={m[1]} loading="lazy" style={{ display: 'block', width: '100%', height: 'auto' }} />
+          </figure>
+        );
+      }
       i++; continue;
     }
 
