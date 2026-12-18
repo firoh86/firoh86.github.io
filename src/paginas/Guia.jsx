@@ -1,11 +1,13 @@
-// Guía de uso del RK-61. Lee public/rk-61/GUIA_DE_USO.md y lo muestra en la web: si editas el .md, la página cambia sola.
+// Guía de uso del RK-61. Lee public/rk-61/guia de uso/guia.es.md o guia.en.md según el idioma de la web, y lo muestra: si editas el .md, la página cambia sola.
+// Para añadir otra guía: guia.<idioma>.md en la misma carpeta (siempre las dos, es y en: `npm run comprobar` avisa si falta una).
 // Las notas «📷 Captura NN» del .md son para ti y no salen en la web.
 import { useEffect, useState } from 'react';
 import { usePrefs } from '../preferencias.jsx';
 import { Portada, Seccion, Boton } from '../componentes/Comunes.jsx';
+import { TX } from '../textos.js';
 
 const CARPETA = `${import.meta.env.BASE_URL}rk-61/guia%20de%20uso/`;   // public/rk-61/guia de uso/: el .md y sus capturas
-const MD = CARPETA + 'GUIA_DE_USO.md';
+const MD = { es: CARPETA + 'guia.es.md', en: CARPETA + 'guia.en.md' };   // una guía por idioma
 const IMG = CARPETA;
 
 // Ancho real (px) de cada captura de public/rk-61/guia de uso/. Si cambias una imagen por otra de otro tamaño, actualiza su número.
@@ -173,7 +175,7 @@ function Indice({ indice }) {
   return (
     <>
       {abierto ? (
-        <nav aria-label={t('Índice de la guía', 'Guide index')}
+        <nav aria-label={t(TX.guiaRk61.indiceGuia)}
           style={{ position: 'fixed', right: '1rem', bottom: '4.75rem', zIndex: 20, width: 'min(21rem, calc(100vw - 2rem))', maxHeight: '65vh', overflowY: 'auto',
             background: 'var(--superficie)', color: 'var(--texto)', border: '1px solid var(--linea)', borderRadius: 'var(--radio)', boxShadow: 'var(--sombra)', padding: '.5rem' }}>
           {visibles.map(e => (
@@ -191,7 +193,7 @@ function Indice({ indice }) {
       <button type="button" onClick={() => setAbierto(a => !a)} aria-expanded={abierto}
         style={{ position: 'fixed', right: '1rem', bottom: '1rem', zIndex: 20, cursor: 'pointer', font: 'inherit', fontWeight: 600, fontSize: '.95rem',
           padding: '.7rem 1.1rem', borderRadius: '999px', border: '1px solid var(--linea)', background: 'var(--marca)', color: 'var(--sobre-marca)', boxShadow: 'var(--sombra)' }}>
-        {abierto ? t('Cerrar', 'Close') : t('Índice', 'Index')}
+        {abierto ? t(TX.guiaRk61.cerrar) : t(TX.guiaRk61.indice)}
       </button>
     </>
   );
@@ -202,28 +204,31 @@ export function Guia() {
   const [contenido, setContenido] = useState(null);
   const [fallo, setFallo] = useState(false);
   useEffect(() => {
-    fetch(MD)
+    let vigente = true;                             // si cambias de idioma a media carga, se ignora la respuesta anterior
+    setContenido(null);
+    setFallo(false);
+    fetch(MD[idioma] || MD.es)
       .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(md => setContenido(convertir(md)))
-      .catch(() => setFallo(true));
-  }, []);
+      .then(md => { if (vigente) setContenido(convertir(md)); })
+      .catch(() => { if (vigente) setFallo(true); });
+    return () => { vigente = false; };
+  }, [idioma]);
   return (
     <>
-      <Portada etiqueta={t('Sonido · RK-61', 'Sound · RK-61')} titulo={t('Guía de uso', 'User guide')}>
-        {t('Cómo se usa el RK-61: los parciales, los motores, la modulación, los efectos, el audio, los presets y el MIDI.', 'How to use the RK-61: partials, engines, modulation, effects, audio, presets and MIDI.')}
+      <Portada etiqueta={t(TX.guiaRk61.etiqueta)} titulo={t(TX.guiaRk61.titulo)}>
+        {t(TX.guiaRk61.intro)}
       </Portada>
 
       <Seccion>
-        {idioma === 'en' ? <p className="nota">{'The guide is in Spanish for now.'}</p> : null}
         {fallo
-          ? <p>{t('No se pudo cargar la guía.', 'The guide could not be loaded.')}</p>
+          ? <p>{t(TX.guiaRk61.fallo)}</p>
           : contenido
             ? <><div className="texto guia">{contenido.nodos}</div><Indice indice={contenido.indice} /></>
-            : <p>{t('Cargando la guía…', 'Loading the guide…')}</p>}
+            : <p>{t(TX.guiaRk61.cargando)}</p>}
       </Seccion>
 
       <Seccion>
-        <div className="botones"><Boton a="/sonido/rk-61">{t('Volver al RK-61', 'Back to the RK-61')}</Boton></div>
+        <div className="botones"><Boton a="/sonido/rk-61">{t(TX.guiaRk61.volver)}</Boton></div>
       </Seccion>
     </>
   );

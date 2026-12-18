@@ -8,9 +8,9 @@
 
 ## 1. Qué es el RK-61
 
-El RK-61 es un sintetizador para **Windows x64** que funciona como programa independiente (*Standalone*) y como plugin **VST3**. Todo el sonido se genera por síntesis en tiempo real: **no usa muestras grabadas**, así que el programa es ligero y cada sonido se puede abrir y modificar hasta el fondo.
+El RK-61 es un sintetizador para **Windows x64** que funciona como programa independiente (*Standalone*) y como plugin **VST3** dentro de un DAW. Todo el sonido se genera por síntesis en tiempo real: **no usa muestras grabadas**, así que el programa es ligero y cada sonido se puede abrir y modificar por completo.
 
-Nació para tocarse en directo con un teclado controlador, y por eso la interfaz prioriza lo que se toca (presets, rueda, macros, efectos) frente a lo que se programa.
+Lo cree como libreria adicional para mi **Roland GO:KEYS 3**, recogiendo la escencia de los synths de finales de los 80 y principio de los 90, y por eso la interfaz prioriza lo que se toca (presets, rueda, macros, efectos) frente a lo que se programa. Aún así, es un sintetizador puro, se pueden modificar, guardar y borrar presets nuevos.
 
 ![Vista general del RK-61](img/01-vista-general.png)
 
@@ -19,7 +19,7 @@ Nació para tocarse en directo con un teclado controlador, y por eso la interfaz
 ### Cómo se enfoca
 
 - **Un sonido se compone con cuatro capas.** Cada capa (*parcial*) tiene su propio motor de sonido, filtro, envolventes y LFO. Mezclando hasta cuatro, un piano puede llevar debajo una capa de cuerdas, o un pad puede mezclar un oscilador analógico con una campana.
-- **Pocos controles, bien elegidos.** No hay páginas escondidas: lo que ves es lo que hay.
+- **Pocos controles, bien elegidos.** Al elegir un parcial, ves toda su cadena de principio a fin.
 - **Pensado para tocar.** Dos macros, rueda de modulación, medio pedal, pitch bend, MIDI Learn y un banco de presets organizado por categorías.
 - **32 voces de polifonía**, modo Poly o Mono con glide.
 
@@ -30,7 +30,7 @@ Nació para tocarse en directo con un teclado controlador, y por eso la interfaz
 | **Sustractivo analógico** (Moog, Juno, Prophet…) | Completa | Motor *Analog*: osciladores, unison, filtros y envolventes |
 | **Sintetizadores de los 80** (pads, bajos, leads, brass) | Muy amplia | *Analog* con unison, chorus y reverb |
 | **Distorsión de fase** (estilo CZ) | Parcial | Tres ondas PD en el motor *Analog* |
-| **FM de 4 operadores** (estilo DX/TX) | Parcial: 4 operadores y 5 algoritmos, no 6 | Motor *FM* |
+| **FM de 4 operadores** (estilo DX/TX) | Parcial: 4 operadores y 5 algoritmos | Motor *FM* |
 | **Piano acústico** | Modelado físico | Motor *Piano* |
 | **Pianos eléctricos** (tipo Rhodes y Wurlitzer) | Modelado físico | Motor *E.Piano* |
 | **Cuerda pulsada** (guitarra, arpa, plucks) | Modelado físico | Motor *String* |
@@ -42,7 +42,7 @@ Nació para tocarse en directo con un teclado controlador, y por eso la interfaz
 - No reproduce muestras ni sonidos PCM (pianos o cuerdas grabados).
 - No lleva batería ni percusión de caja o bombo. Solo hay un bajo tipo 808.
 - No es un sintetizador de tabla de ondas, granular ni de 6 operadores.
-- No incluye secuenciador ni arpegiador.
+- No incluye secuenciador ni arpegiador. Hay un modo LFO que randomiza el cierre del TVF que puede confundir.
 
 ---
 
@@ -69,7 +69,7 @@ La **matriz de modulación**, los **macros** y los **efectos** son comunes a los
 
 > 📷 **Captura 04:** la fila de los cuatro parciales con motores distintos (por ejemplo Piano, Analog, String y FM), con el parcial 1 seleccionado.
 
-**El selector.** Cada pestaña (*PARTIAL 1…4*) muestra el motor que lleva, si el parcial está activo y su nivel. Pulsa una para editarla. Al empezar, solo el parcial 1 está activo.
+**El selector.** Cada pestaña (*PARTIAL 1…4*) muestra el motor que lleva, si el parcial está activo y su nivel. Pulsa una para editarla.
 
 **Clic derecho** en una pestaña: *Copy partial*, *Paste to partial* e *Init partial*. Sirve para duplicar una capa y desafinarla un poco, o para empezar de cero.
 

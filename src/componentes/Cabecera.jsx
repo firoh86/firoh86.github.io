@@ -10,10 +10,10 @@ export function Cabecera({ ruta }) {
   const { t, idioma, tema, cambiarIdioma, cambiarTema } = usePrefs();
   const secciones = [
     ['/', t(TX.cabecera.inicio)],
-    ['/hardware', 'Hardware'],
+    ['/hardware', t(TX.cabecera.hardware)],
     ['/juegos', t(TX.cabecera.juegos)],
     ['/aplicaciones', t(TX.cabecera.aplicaciones)],
-    ['/sonido', t({ es: 'Sonido', en: 'Sound' })],
+    ['/sonido', t(TX.cabecera.sonido)],
   ];
   const activa = a => (a === '/' ? ruta === '/' : ruta.startsWith(a));
   return (

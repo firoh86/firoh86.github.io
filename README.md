@@ -7,26 +7,51 @@ oscuro, español e inglés.
 
     npm install
     npm run dev       # http://localhost:5173
-    npm run build     # dist/, lista para subir a GitHub Pages
+    npm run build     # comprueba los idiomas y construye dist/, lista para subir a GitHub Pages
+    npm run comprobar # solo la comprobación de idiomas (textos y guías con es + en)
 
 ## Dónde está cada cosa
 
 | Qué | Dónde |
 |---|---|
 | Las direcciones de fuera (GitHub, Instagram, YouTube, donaciones, correo). Si una está vacía, su botón no sale. El correo va partido (usuario y dominio, sin @) para que no lo encuentren los programas de spam; se monta al pulsar | `src/enlaces.js` |
-| Idioma y tema (se recuerdan en el navegador). En los componentes: `const { t } = usePrefs(); t('Hola', 'Hello')` | `src/preferencias.jsx` |
-| Las rutas (`#/`, `#/hardware`, `#/juegos`, `#/juegos/la-forja`, `#/juegos/arcana-noir`, `#/aplicaciones`, `#/aplicaciones/mindforge`, `#/aplicaciones/wallpaper-solar`) y el título de cada página | `src/App.jsx`, `src/ruta.jsx` |
+| Idioma y tema (se recuerdan en el navegador). En los componentes: `const { t } = usePrefs(); t(TX.inicio.lema)` | `src/preferencias.jsx` |
+| **Todos los textos de la web**, en español e inglés, por secciones (ver «Idiomas» más abajo) | `src/textos.js` |
+| Las guías largas, un `.md` por idioma (`guia.es.md` y `guia.en.md`) | `public/rk-61/guia de uso/` |
+| La comprobación de idiomas que se ejecuta en cada `npm run build` | `scripts/comprobar-textos.mjs` |
+| Las rutas (`#/`, `#/hardware`, `#/juegos`, `#/juegos/la-forja`, `#/juegos/arcana-noir`, `#/aplicaciones`, `#/aplicaciones/mindforge`, `#/aplicaciones/wallpaper-solar`, `#/sonido`, `#/sonido/rk-61`, `#/sonido/rk-61/guia`, `#/privacidad`) y el título de cada página | `src/App.jsx`, `src/ruta.jsx` |
 | Colores (rojo de marca `#880029`, gris del nombre `#e7e7e7`), tipografía y todos los estilos | `src/estilos.css` (las variables, arriba del todo) |
-| Las páginas | `src/paginas/` (`Inicio`, `Teclados` (la de Hardware), `Juegos`, `LaForja`, `ArcanaNoir`, `Aplicaciones`, `MindForge`, `WallpaperSolar`) |
+| Las páginas | `src/paginas/` (`Inicio`, `Teclados` (la de Hardware), `Juegos`, `LaForja`, `ArcanaNoir`, `Aplicaciones`, `MindForge`, `WallpaperSolar`, `Sonido`, `Rk61`, `Guia`, `Privacidad`) |
 | Piezas comunes: cabecera, pie, botones, tarjetas, secciones, portadas, iconos, el nombre del logo | `src/componentes/` |
 | El nombre «RubíKeys» (recortado del logo, sin «CANON»). Es una máscara: toma el color de donde está | `src/assets/rubikeys.png`, `componentes/Marca.jsx` |
 | Fuentes (Josefin Sans e Inter, licencia OFL, dentro de la web) | `src/fuentes/` |
 
 ## Añadir una página
 
-1. Crear `src/paginas/MiPagina.jsx` (copiar una que se parezca; los textos siempre con `t('es', 'en')`).
-2. Añadirla en `PAGINAS` de `src/App.jsx` con su ruta y su título.
-3. Si va en el menú, añadirla en `secciones` de `componentes/Cabecera.jsx`.
+1. Añadir sus textos en `src/textos.js`: una sección nueva con cada texto como `{ es, en }`, y su título de pestaña en `titulos`.
+2. Crear `src/paginas/MiPagina.jsx` (copiar una que se parezca; los textos con `t(TX.miPagina.algo)`).
+3. Añadirla en `PAGINAS` de `src/App.jsx` con su ruta y su título (`TX.titulos.miPagina`).
+4. Si va en el menú, añadirla en `secciones` de `componentes/Cabecera.jsx` (su nombre, en `TX.cabecera`).
+
+## Idiomas
+
+La web está en **español (es) e inglés (en)**, con traducciones hechas a mano. El idioma empieza en el del navegador (español si empieza por «es»; si no, inglés), se cambia con el botón EN/ES de la cabecera y se recuerda (`rubi.idioma` en el navegador). Hay tres tipos de contenido, cada uno en su sitio:
+
+| Tipo | Dónde vive | Cómo se usa |
+|---|---|---|
+| **Textos de la web** (títulos, botones, descripciones, textos alternativos de las imágenes, títulos de pestaña) | `src/textos.js`, objeto `TX`, una sección por página | Cada texto es `{ es: '…', en: '…' }`; en el componente: `const { t } = usePrefs(); t(TX.rk61.intro)` |
+| **Documentos largos** (la guía del RK-61) | Un `.md` por idioma, en la misma carpeta de `public/`: `guia.es.md` y `guia.en.md` | La página lee el del idioma activo y lo vuelve a cargar al cambiar de idioma. Las imágenes se comparten (`![…](img/NN-nombre.png)`) |
+| **Datos largos** (placas, letras del disco) | `src/teclados/placas.js`, `src/disco/canciones.js` | Cada dato lleva sus propios `es` / `en` |
+
+Reglas:
+
+- **Los textos van siempre en `textos.js`**, no escritos dentro de los componentes. `t('Hola', 'Hello')` en línea sigue funcionando, pero solo para algo suelto de una única página; si el texto es importante o se repite, a `TX`.
+- **Las claves** (lo de la izquierda, p. ej. `intro`) no se cambian: así las encuentra la página. Se cambia lo que hay entre las comillas. Un apóstrofo recto se escribe `\'` o con el tipográfico (’).
+- **Textos que son una lista** (los pasos del RK-61, `taller.cosas`): un array de objetos, cada campo con su `{ es, en }`.
+- **Un texto vacío en los dos idiomas** (`''`) es válido y significa «no sale» (p. ej. `hardware.laSiguienteEnEl`).
+- **Guías nuevas**: `guia.es.md` y `guia.en.md` siempre juntas. Si el original se escribe en otro proyecto, copiarlo con ese nombre a la carpeta de `public/`.
+- **La comprobación** (`scripts/comprobar-textos.mjs`) se ejecuta con cada `npm run build` y lo para si a algún texto le falta un idioma o a alguna guía le falta su pareja, diciendo dónde. Como el despliegue de GitHub Pages hace `npm run build`, una traducción a medias no se publica.
+- **Un idioma nuevo**: añadirlo a `IDIOMAS` en el script, a `idiomaInicial` / `t` en `src/preferencias.jsx`, y rellenarlo en `textos.js` y en las guías. (Con más de dos idiomas convendría pasar `textos.js` a un archivo por idioma.)
 
 ## Publicada
 

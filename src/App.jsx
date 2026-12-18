@@ -28,9 +28,9 @@ const PAGINAS = {
   '/aplicaciones': { C: Aplicaciones, titulo: TX.titulos.aplicaciones },
   '/aplicaciones/mindforge': { C: MindForge, titulo: TX.titulos.mindforge },
   '/aplicaciones/wallpaper-solar': { C: WallpaperSolar, titulo: TX.titulos.wallpaperSolar },
-  '/sonido': { C: Sonido, titulo: { es: 'Sonido · Rubi', en: 'Sound · Rubi' } },
-  '/sonido/rk-61': { C: Rk61, titulo: { es: 'RK-61 · Sonido · Rubi', en: 'RK-61 · Sound · Rubi' } },
-  '/sonido/rk-61/guia': { C: Guia, titulo: { es: 'Guía de uso · RK-61 · Rubi', en: 'User guide · RK-61 · Rubi' } },
+  '/sonido': { C: Sonido, titulo: TX.titulos.sonido },
+  '/sonido/rk-61': { C: Rk61, titulo: TX.titulos.rk61 },
+  '/sonido/rk-61/guia': { C: Guia, titulo: TX.titulos.guiaRk61 },
   '/privacidad': { C: Privacidad, titulo: TX.titulos.privacidad },
 };
 

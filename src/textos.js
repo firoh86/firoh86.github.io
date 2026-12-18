@@ -32,6 +32,18 @@ export const TX = {
       es: 'Aplicaciones · Rubi',
       en: 'Apps · Rubi',
     },
+    sonido: {
+      es: 'Sonido · Rubi',
+      en: 'Sound · Rubi',
+    },
+    rk61: {
+      es: 'RK-61 · Sonido · Rubi',
+      en: 'RK-61 · Sound · Rubi',
+    },
+    guiaRk61: {
+      es: 'Guía de uso · RK-61 · Rubi',
+      en: 'User guide · RK-61 · Rubi',
+    },
     mindforge: {
       es: 'MindForge · Rubi',
       en: 'MindForge · Rubi',
@@ -59,6 +71,14 @@ export const TX = {
     aplicaciones: {
       es: 'Aplicaciones',
       en: 'Apps',
+    },
+    hardware: {
+      es: 'Hardware',
+      en: 'Hardware',
+    },
+    sonido: {
+      es: 'Sonido',
+      en: 'Sound',
     },
     secciones: {
       es: 'Secciones',
@@ -1109,6 +1129,216 @@ export const TX = {
     escribirSobreMisDatos: {
       es: 'Escribir sobre mis datos',
       en: 'Write about my data',
+    },
+  },
+
+  // ───────── Sonido ─────────
+  sonido: {
+    etiqueta: {
+      es: 'Audio',
+      en: 'Audio',
+    },
+    titulo: {
+      es: 'Sonido',
+      en: 'Sound',
+    },
+    intro: {
+      es: 'Aplicaciones y herramientas enfocadas a sonido, como el RK-61.',
+      en: 'Applications and tools focused on sound, such as RK-61.',
+    },
+    proyectos: {
+      es: 'Proyectos',
+      en: 'Projects',
+    },
+    queSuene: {
+      es: '¡Que suene de lujo!',
+      en: 'Make it sound superb!',
+    },
+    rk61Etiqueta: {
+      es: 'VST3 · Standalone',
+      en: 'VST3 · Standalone',
+    },
+    rk61Accion: {
+      es: 'Conocer el sintetizador',
+      en: 'Learn about the synth',
+    },
+    rk61Texto: {
+      es: 'Síntesis pura para Windows, perfecta para tocar en directo. Disponible para descargar.',
+      en: 'Pure-synthesis instrument for Windows, built for live playing. Available to download.',
+    },
+    proximamente: {
+      es: 'Próximamente',
+      en: 'Coming soon',
+    },
+    otras: {
+      es: 'Otras aplicaciones de sonido en camino.',
+      en: 'More sound applications on the way.',
+    },
+  },
+
+  // ───────── RK-61 (la guía de uso completa está en public/rk-61/guia de uso/guia.es.md y guia.en.md) ─────────
+  rk61: {
+    etiqueta: {
+      es: 'Sonido · VST3 · Windows',
+      en: 'Sound · VST3 · Windows',
+    },
+    intro: {
+      es: 'Sintetizador de síntesis pura, en standalone y VST3 para Windows, hecho en C++ con JUCE. Pensado para tocar en directo con un Roland GO:KEYS 3.',
+      en: 'Pure-synthesis instrument, standalone and VST3 for Windows, written in C++ with JUCE. Built for live playing with a Roland GO:KEYS 3.',
+    },
+    asiSeVe: {
+      es: 'Así se ve',
+      en: 'How it looks',
+    },
+    sintetizador: {
+      es: 'El sintetizador',
+      en: 'The synth',
+    },
+    altCaptura: {
+      es: 'Pantalla del RK-61 con dos parciales analógicos',
+      en: 'RK-61 screen with two analog partials',
+    },
+    estado: {
+      es: 'Estado',
+      en: 'Status',
+    },
+    terminado: {
+      es: 'Terminado',
+      en: 'Finished',
+    },
+    textoEstado: {
+      es: 'El RK-61 está terminado y listo para usar: siete motores de sonido, filtros, matriz de modulación, efectos y 157 presets de fábrica. La versión 0.1.0 es para Windows x64, en standalone y VST3.',
+      en: 'The RK-61 is finished and ready to use: seven sound engines, filters, a modulation matrix, effects and 157 factory presets. Version 0.1.0 is for Windows x64, standalone and VST3.',
+    },
+    documentacion: {
+      es: 'Documentación',
+      en: 'Documentation',
+    },
+    comoFunciona: {
+      es: 'Cómo funciona',
+      en: 'How it works',
+    },
+    textoFunciona: {
+      es: 'El RK-61 no usa muestras: todo el sonido se genera en tiempo real. La señal sigue este camino, de principio a fin.',
+      en: 'The RK-61 uses no samples: all the sound is generated in real time. The signal follows this path, from start to end.',
+    },
+    pasos: [
+      {
+        titulo: { es: '1 · Cuatro parciales', en: '1 · Four partials' },
+        texto: { es: 'Cada sonido se compone de hasta cuatro parciales. Cada uno elige entre siete motores (Analog, Piano, FM, E.Piano, String, Modal u Organ) y tiene su propio editor.', en: 'Each sound has four partials. Each one picks its engine (Analog, Piano, FM, E.Piano, String, Modal or Organ) and has its own editor.' },
+      },
+      {
+        titulo: { es: '2 · Filtro y envolventes', en: '2 · Filter and envelopes' },
+        texto: { es: 'Cada parcial tiene su filtro (LP24, LP12, pasa-altos, pasa-banda, notch y vocal) y sus envolventes de volumen y de filtro, además de un LFO.', en: 'Each partial has its own filter (LP24, LP12, high-pass, band-pass, notch and vowel) and its own volume and filter envelopes, plus an LFO.' },
+      },
+      {
+        titulo: { es: '3 · Matriz de modulación', en: '3 · Modulation matrix' },
+        texto: { es: 'Conecta fuentes (velocidad, tecla, LFO, envolvente de filtro y dos macros) con destinos (corte, tono, nivel, paneo, PWM, timbre, sincronía e índice FM). Son cuatro ranuras, cada una con su cantidad.', en: 'Connects sources (velocity, key, LFO, filter envelope and two macros) to targets (cutoff, pitch, level, pan, PWM, timbre, sync and FM index). Four slots, each with its own amount.' },
+      },
+      {
+        titulo: { es: '4 · Voz', en: '4 · Voice' },
+        texto: { es: '32 voces en poli o en mono, con glide (siempre o legato), curvas de velocidad, pitch bend y pedal de sustain.', en: '32 voices in poly or mono, with glide (always or legato), velocity curves, pitch bend and sustain pedal.' },
+      },
+      {
+        titulo: { es: '5 · Efectos maestro', en: '5 · Master effects' },
+        texto: { es: 'Leslie, chorus (o phaser y flanger), delay, reverb, EQ de tres bandas y un limitador de seguridad, en ese orden.', en: 'Leslie, chorus (or phaser and flanger), delay, reverb, a three-band EQ and a safety limiter, in that order.' },
+      },
+      {
+        titulo: { es: '6 · Presets', en: '6 · Presets' },
+        texto: { es: '157 presets de fábrica por categorías. Los tuyos se guardan aparte, en su propia carpeta.', en: '157 factory presets sorted by category. Your own are saved separately, in their own folder.' },
+      },
+    ],
+    leerGuia: {
+      es: 'Leer la guía de uso completa',
+      en: 'Read the full user guide',
+    },
+    uso: {
+      es: 'Uso',
+      en: 'Usage',
+    },
+    standaloneVst3: {
+      es: 'Standalone y VST3',
+      en: 'Standalone and VST3',
+    },
+    plataforma: {
+      es: 'Plataforma: Windows x64.',
+      en: 'Platform: Windows x64.',
+    },
+    formatos: {
+      es: 'Formatos: standalone y VST3.',
+      en: 'Formats: standalone and VST3.',
+    },
+    tecladoPantalla: {
+      es: 'Teclado en pantalla y pantalla completa, con entrada MIDI para tu controlador.',
+      en: 'On-screen keyboard and full-screen mode, with MIDI input for your controller.',
+    },
+    altAudio: {
+      es: 'Ajustes de audio y MIDI del RK-61',
+      en: 'RK-61 audio and MIDI settings',
+    },
+    altPresets: {
+      es: 'Menú de presets del RK-61',
+      en: 'RK-61 preset menu',
+    },
+    descarga: {
+      es: 'Descarga',
+      en: 'Download',
+    },
+    codigoInstalador: {
+      es: 'El código y el instalador',
+      en: 'The code and the installer',
+    },
+    descargarWindows: {
+      es: 'Descargar para Windows',
+      en: 'Download for Windows',
+    },
+    verGithub: {
+      es: 'Ver en GitHub',
+      en: 'View on GitHub',
+    },
+    volverSonido: {
+      es: 'Volver a Sonido',
+      en: 'Back to Sound',
+    },
+  },
+
+  // ───────── Guía de uso del RK-61 (el contenido sale de guia.es.md / guia.en.md; aquí, lo que rodea) ─────────
+  guiaRk61: {
+    etiqueta: {
+      es: 'Sonido · RK-61',
+      en: 'Sound · RK-61',
+    },
+    titulo: {
+      es: 'Guía de uso',
+      en: 'User guide',
+    },
+    intro: {
+      es: 'Cómo se usa el RK-61: los parciales, los motores, la modulación, los efectos, el audio, los presets y el MIDI.',
+      en: 'How to use the RK-61: partials, engines, modulation, effects, audio, presets and MIDI.',
+    },
+    indice: {
+      es: 'Índice',
+      en: 'Index',
+    },
+    indiceGuia: {
+      es: 'Índice de la guía',
+      en: 'Guide index',
+    },
+    cerrar: {
+      es: 'Cerrar',
+      en: 'Close',
+    },
+    cargando: {
+      es: 'Cargando la guía…',
+      en: 'Loading the guide…',
+    },
+    fallo: {
+      es: 'No se pudo cargar la guía.',
+      en: 'The guide could not be loaded.',
+    },
+    volver: {
+      es: 'Volver al RK-61',
+      en: 'Back to the RK-61',
     },
   },
 };

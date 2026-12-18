@@ -1,26 +1,28 @@
-// Sonido: la sección de música y sonido. De momento, el sintetizador RK-61.
+// Sonido: la sección de música y sonido. De momento, el sintetizador RK-61. Los textos están en src/textos.js (TX.sonido).
 import { usePrefs } from '../preferencias.jsx';
 import { Portada, Seccion, Tarjeta } from '../componentes/Comunes.jsx';
+import { TX } from '../textos.js';
 
 const rk61 = `${import.meta.env.BASE_URL}rk-61/01.webp`;   // miniatura: public/rk-61/01.webp
 
 export function Sonido() {
   const { t } = usePrefs();
+  const X = TX.sonido;
   return (
     <>
-      <Portada etiqueta="Audio" titulo={t('Sonido', 'Sound')}>
-        {t('Instrumentos y herramientas de sonido hechos a mano, empezando por el RK-61.', 'Hand-made instruments and sound tools, starting with the RK-61.')}
+      <Portada etiqueta={t(X.etiqueta)} titulo={t(X.titulo)}>
+        {t(X.intro)}
       </Portada>
 
-      <Seccion etiqueta={t('Proyectos', 'Projects')} titulo={t('Lo que hay en marcha', 'What is in progress')}>
+      <Seccion etiqueta={t(X.proyectos)} titulo={t(X.queSuene)}>
         <div className="rejilla rejilla--2">
-          <Tarjeta a="/sonido/rk-61" imagen={rk61} etiqueta="VST3 · Standalone" titulo="RK-61"
-            accion={t('Conocer el sintetizador', 'Learn about the synth')}>
-            {t('Sintetizador de síntesis pura para Windows, pensado para tocar en directo. Disponible para descargar.', 'Pure-synthesis instrument for Windows, built for live playing. Available to download.')}
+          <Tarjeta a="/sonido/rk-61" imagen={rk61} etiqueta={t(X.rk61Etiqueta)} titulo="RK-61"
+            accion={t(X.rk61Accion)}>
+            {t(X.rk61Texto)}
           </Tarjeta>
           <div className="tarjeta tarjeta--vacia" aria-hidden="true">
-            <p className="etiqueta">{t('Próximamente', 'Coming soon')}</p>
-            <p>{t('Más sonido en camino.', 'More sound on the way.')}</p>
+            <p className="etiqueta">{t(X.proximamente)}</p>
+            <p>{t(X.otras)}</p>
           </div>
         </div>
       </Seccion>

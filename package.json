@@ -6,7 +6,8 @@
   "description": "La web de Rubi: teclados mecánicos y videojuegos",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "comprobar": "node scripts/comprobar-textos.mjs",
+    "build": "npm run comprobar && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
