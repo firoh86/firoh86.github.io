@@ -1207,8 +1207,8 @@ export const TX = {
       en: 'Finished',
     },
     textoEstado: {
-      es: 'El RK-61 está terminado y listo para usar: siete motores de sonido, filtros, matriz de modulación, efectos y 157 presets de fábrica. La versión 0.1.0 es para Windows x64, en standalone y VST3.',
-      en: 'The RK-61 is finished and ready to use: seven sound engines, filters, a modulation matrix, effects and 157 factory presets. Version 0.1.0 is for Windows x64, standalone and VST3.',
+      es: 'El RK-61 está terminado y listo para usar: siete motores de sonido, filtros, matriz de modulación, efectos y 157 presets de fábrica. La versión 0.2.0 es para Windows x64, en standalone y VST3.',
+      en: 'The RK-61 is finished and ready to use: seven sound engines, filters, a modulation matrix, effects and 157 factory presets. Version 0.2.0 is for Windows x64, standalone and VST3.',
     },
     documentacion: {
       es: 'Documentación',

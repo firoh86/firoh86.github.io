@@ -447,7 +447,7 @@ Click **Audio / MIDI** in the top bar to open the device dialog.
 From left to right:
 
 - **Preset display** with **<** and **>** to step to the previous or next preset.
-- **Save · Delete · Load · Init:** save your sound, delete it, load a `.zpreset` from disk, and return to the initial sound.
+- **Save · Delete · ... · Load · Init:** save your sound, delete it, rename it or export its recipe (the **...** menu), load a `.zpreset` from disk, and return to the initial sound.
 - **Velocity curve:** *Soft*, *Normal*, or *Hard*, to match your keyboard and playing style.
 - **Master:** overall volume, with meter.
 - **Panic:** silences everything and releases stuck notes.
@@ -467,6 +467,8 @@ Factory presets are grouped by category: Piano, E.Piano, Organ, Keys, Pad, Strin
 
 - **Save** writes to `%APPDATA%\Rubikeys\RK-61\Presets`. You can store up to **30** user presets (the menu shows *USER n/30*). Saving over an existing name asks before replacing it.
 - **Delete** sends the preset to the Recycle Bin.
+- **... → Rename...** renames one of your presets (*USER* only). It changes the name, not the sound: if you have moved knobs since loading it, save first with *Save*.
+- **... → Export recipe...** saves what is playing now, even if you haven't saved it, as two files with the name you choose: the `.json` recipe (readable, the same format RubiConversor uses) and the `.zpreset`. Use it to back up or share a sound, or to tweak it by hand and convert it back.
 - Factory presets cannot be overwritten: save a copy under another name.
 
 ![USER section](img/30-menu-user.png)
